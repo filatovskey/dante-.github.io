@@ -39,23 +39,11 @@
   }
   initPhotos();
   const schedule = window.USPEH_SCHEDULE;
-  const filters = $$('.schedule-filters button');
-  function renderSchedule(category = 'all') {
-    const groups = schedule.filterSchedule(schedule.schedules, category);
-    filters.forEach((b, i) => b.setAttribute('aria-pressed', schedule.scheduleCategories[i].id === category));
-    $('.schedule-results-note').textContent = category === 'all' ? 'Заготовка расписания. Состав групп и категории ещё не подтверждены.' : groups.length ? `Групп в категории: ${groups.length}` : 'В этой категории пока нет опубликованных групп.';
-    $('#schedule-results').innerHTML = groups.map(g => `<article class="schedule-card"><header><div><h3>${escape(g.name)}</h3><p>${escape(g.age || 'Возраст уточняется')}</p></div><span class="schedule-badge">${escape(schedule.categoryLabel(g.category))}</span></header><div class="schedule-times">${g.sessions.length ? g.sessions.map(s => `<div><span>${escape(s.days?.join(', ') || 'Дни уточняются')}</span><strong>${escape(s.start && s.end ? `${s.start}–${s.end}` : 'Время уточняется')}</strong></div>`).join('') : '<div class="schedule-pending"><span>Дни уточняются</span><strong>— : —</strong></div>'}</div><a href="#signup">Уточнить занятия <span aria-hidden="true">↗</span></a></article>`).join('');
-    $('.schedule-empty')?.remove();
-    if (!groups.length) {
-      const empty = document.createElement('div'); empty.className = 'schedule-empty';
-      empty.innerHTML = '<span aria-hidden="true">↳</span><p>Подходящую группу обсудим лично.<br>Свяжитесь с клубом — уточним условия подготовки.</p><button type="button">Показать все группы</button>';
-      $('button', empty).addEventListener('click', () => renderSchedule());
-      $('#schedule-results').after(empty);
-    }
+  function renderSchedule() {
+    $('#schedule-results').innerHTML = schedule.schedules.map(g => `<article class="schedule-card"><header><div><h3>${escape(g.name)}</h3>${g.age ? `<p>${escape(g.age)}</p>` : ''}</div></header><div class="schedule-times">${g.sessions.length ? g.sessions.map(s => `<div><span>${escape(s.days?.join(', ') || 'Дни уточняются')}</span><strong>${escape(s.start && s.end ? `${s.start}–${s.end}` : 'Время уточняется')}</strong></div>`).join('') : '<div class="schedule-pending"><span>Расписание скоро</span><strong>— : —</strong></div>'}</div><a href="#signup">Записаться <span aria-hidden="true">↗</span></a></article>`).join('');
     registerReveals();
     window.ScrollTrigger?.refresh();
   }
-  filters.forEach((b, i) => b.addEventListener('click', () => renderSchedule(schedule.scheduleCategories[i].id)));
 
   function photo(src, label) { return `<div class="photo"><div class="photo-design" aria-hidden="true"><div class="photo-ring"></div><span class="photo-kanji">押忍</span></div><div class="photo-label">${escape(label)}<small>МЕСТО ДЛЯ ФОТОГРАФИИ КЛУБА</small></div><img data-src="${escape(safeURL(src))}" alt="${escape(label)}" loading="lazy"></div>`; }
   if (window.USPEH_TRAINERS.length) {
@@ -160,6 +148,23 @@
 
   let registerRevealsImpl = () => {};
   function registerReveals() { registerRevealsImpl(); }
+  const warriorStage = $('.warrior-stage');
+  function updateWarriorNavigation() {
+    const pinned = warriorStage.classList.contains('is-pinned');
+    $('.warrior-navigation').hidden = pinned;
+    if (!pinned) {
+      $('[data-warrior-step="-1"]').disabled = warriorStage.scrollLeft <= 1;
+      $('[data-warrior-step="1"]').disabled = warriorStage.scrollLeft >= warriorStage.scrollWidth - warriorStage.clientWidth - 1;
+    }
+  }
+  $$('[data-warrior-step]').forEach(button => button.addEventListener('click', () => {
+    const card = $('.warrior-card');
+    const gap = parseFloat(getComputedStyle($('.warrior-grid')).gap) || 0;
+    warriorStage.scrollBy({ left:(card.offsetWidth + gap) * Number(button.dataset.warriorStep), behavior:reduced.matches ? 'instant' : 'smooth' });
+  }));
+  warriorStage.addEventListener('scroll', updateWarriorNavigation, { passive:true });
+  window.addEventListener('resize', updateWarriorNavigation);
+  updateWarriorNavigation();
   if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
     // Keep progress current even when browsers throttle GSAP's animation ticker
@@ -185,10 +190,11 @@
       const stage = $('.warrior-stage'), track = $('.warrior-grid');
       const distance = () => Math.max(0, track.scrollWidth - stage.clientWidth);
       stage.scrollLeft = 0; stage.classList.add('is-pinned');
+      updateWarriorNavigation();
       const tween = gsap.to(track, { x:() => -distance(), ease:'none', scrollTrigger:{ trigger:stage, start:() => `top ${Math.max(32,(innerHeight-stage.offsetHeight)/2)}px`, end:() => `+=${distance()}`, pin:true, pinSpacing:true, scrub:true, anticipatePin:1, invalidateOnRefresh:true } });
       const focus = e => { const card = e.target.closest('.warrior-card'); if (!card) return; const b = card.getBoundingClientRect(), v = stage.getBoundingClientRect(); if (b.left >= v.left-1 && b.right <= v.right+1) return; window.scrollTo({ top:tween.scrollTrigger.start + Math.min(distance(),card.offsetLeft-track.offsetLeft), behavior:'instant' }); };
       stage.addEventListener('focusin', focus);
-      return () => { stage.removeEventListener('focusin', focus); stage.classList.remove('is-pinned'); stage.scrollLeft = 0; };
+      return () => { stage.removeEventListener('focusin', focus); stage.classList.remove('is-pinned'); stage.scrollLeft = 0; updateWarriorNavigation(); };
     });
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
     window.addEventListener('load', () => ScrollTrigger.refresh());

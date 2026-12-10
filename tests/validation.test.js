@@ -4,7 +4,7 @@ import { validateApplication, applicationText } from '../integrations/validation
 const valid = { name: 'Анна', age: '8', phone: '+7 (918) 984-35-72', consent: true };
 test('принимает корректную заявку', () => assert.deepEqual(validateApplication(valid).errors, {}));
 test('проверяет обязательные поля', () => assert.deepEqual(Object.keys(validateApplication({}).errors), ['name', 'age', 'phone', 'consent']));
-test('не принимает возраст младше 5 и дробный возраст', () => { for (const age of ['4', '7.5', '100', '']) assert.ok(validateApplication({ ...valid, age }).errors.age); });
+test('принимает от 4 лет, не принимает младше 4 и дробный возраст', () => { assert.deepEqual(validateApplication({ ...valid, age:'4' }).errors, {}); for (const age of ['3', '7.5', '100', '']) assert.ok(validateApplication({ ...valid, age }).errors.age); });
 test('проверяет телефон', () => { for (const phone of ['123', '+7 918 abc 9843572', '+1 555 123 4567']) assert.ok(validateApplication({ ...valid, phone }).errors.phone); });
 test('ограничивает комментарий', () => assert.ok(validateApplication({ ...valid, comment: 'a'.repeat(1001) }).errors.comment));
 test('согласие обязательно', () => assert.ok(validateApplication({ ...valid, consent: false }).errors.consent));

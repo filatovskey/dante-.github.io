@@ -6,7 +6,7 @@ function validateApplication(data = {}) {
   const age = String(data.age ?? '').trim();
   const comment = typeof data.comment === 'string' ? data.comment.trim() : '';
   if (name.length < 2 || name.length > 80) errors.name = 'Укажите имя: от 2 до 80 символов.';
-  if (!/^\d{1,2}$/.test(age) || Number(age) < 5 || Number(age) > 99) errors.age = 'Укажите возраст от 5 до 99 лет.';
+  if (!/^\d{1,2}$/.test(age) || Number(age) < 4 || Number(age) > 99) errors.age = 'Укажите возраст от 4 до 99 лет.';
   if (!/^[+\d\s()\-]+$/.test(phone) || !/^[78]\d{10}$/.test(phone.replace(/\D/g, ''))) errors.phone = 'Укажите российский номер: +7 и 10 цифр.';
   if (comment.length > 1000) errors.comment = 'Не более 1000 символов.';
   if (data.consent !== true) errors.consent = 'Подтвердите согласие на передачу данных.';
