@@ -16,7 +16,7 @@
     <meta property="og:title" content="Успех — киокушинкай карате в Кропоткине">
     <meta property="og:description" content="Дисциплина. Характер. Уважение. Первый шаг на татами начинается здесь. Дети от 5 лет, пробные тренировки.">
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261213-map-coaches">
 <script src="assets/js/theme-init.js">
 </script>
 <script defer src="assets/js/vendor/gsap.min.js">
@@ -27,6 +27,10 @@
 </script>
 <script defer src="data/trainers.js">
 </script>
+<script defer src="data/venues.js"></script>
+<script defer src="data/map.js"></script>
+<script defer src="assets/js/venue-map.js?v=20261213-map-selection-fix"></script>
+<script defer src="assets/js/locations.js"></script>
 <script defer src="data/integrations.js">
 </script>
 <script defer src="assets/js/validation.js">
@@ -49,12 +53,11 @@
 </span>
 </a>
 <nav class="navigation" aria-label="Главная навигация" id="navigation">
-<a href="#about">О клубе</a>
-<a href="#groups">Занятия</a>
+<a href="#venues">Наши залы</a>
 <a href="#coaches">Тренеры</a>
+<a href="#leadership">Руководство</a>
 <a href="#schedule">Расписание</a>
-<a href="#gallery">Жизнь клуба</a>
-<a href="#news">Новости</a>
+<a href="#news">События</a>
 <a href="#contacts">Контакты</a>
 </nav>
 <a href="#signup" class="header-cta">На тренировку <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -121,6 +124,7 @@
 </div>
 </div>
 </section>
+<section class="cover-photos container" aria-label="Фотографии клуба"><div class="cover-photo-grid"></div><div class="cover-photo-note"><span>УСПЕХ / В ЗАЛЕ И ЗА ЕГО ПРЕДЕЛАМИ</span><a href="#gallery">Жизнь клуба ↗</a></div></section>
 <div class="values-strip">
 <div class="mx-auto container">
 <span>ДИСЦИПЛИНА</span>
@@ -261,6 +265,7 @@
 </div>
 </div>
 </section>
+<section id="venues" class="section venues-section"><div class="container"><div class="section-head"><div><p class="eyebrow"><span>道 / МЕСТО</span> НАШИ ЗАЛЫ</p><h2>ТРЕНИРУЕМСЯ<br><span class="outline-heading">РЯДОМ С ВАМИ</span></h2></div><p class="section-intro">Наши залы расположены в разных населённых пунктах. Выберите удобное место тренировок и свяжитесь с тренером.</p></div><div id="venues-content"></div><noscript>Для списка залов включите JavaScript. Контакт Федерации: <a href="tel:+79189843572">8 (918) 984-35-72</a>.</noscript></div></section>
 <section id="coaches" class="section container">
 <div class="section-head">
 <div>
@@ -268,7 +273,7 @@
 <span>03</span> НАШИ ТРЕНЕРЫ</p>
 <h2>РЯДОМ.<br>НА КАЖДОМ ЭТАПЕ.</h2>
 </div>
-<p class="section-intro">Тренер помогает понять технику, найти свой темп и двигаться дальше. Информацию о составе клуба мы публикуем после подтверждения.</p>
+<p class="section-intro">Тренеры в разных населённых пунктах. Выберите удобный зал и свяжитесь с тренером, чтобы обсудить первое занятие.</p>
 </div>
 <div class="coach-pending">
 <div class="coach-pending-icon" aria-hidden="true">
@@ -290,6 +295,7 @@
 </a>
 </div>
 </section>
+<section id="leadership" class="section leadership-section"><div class="container"><div class="section-head"><div><p class="eyebrow"><span>極 / ФЕДЕРАЦИЯ</span> ЛЮДИ И ДЕЛО</p><h2>РУКОВОДСТВО<br><span class="outline-heading">ФЕДЕРАЦИИ</span></h2></div></div><article class="leadership-card"></article></div></section>
 <section id="schedule" class="section schedule-section">
 <div class="mx-auto container">
 <p class="eyebrow">

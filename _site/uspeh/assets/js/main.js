@@ -45,10 +45,10 @@
     window.ScrollTrigger?.refresh();
   }
 
-  function photo(src, label) { return `<div class="photo"><div class="photo-design" aria-hidden="true"><div class="photo-ring"></div><span class="photo-kanji">押忍</span></div><div class="photo-label">${escape(label)}<small>МЕСТО ДЛЯ ФОТОГРАФИИ КЛУБА</small></div><img data-src="${escape(safeURL(src))}" alt="${escape(label)}" loading="lazy"></div>`; }
+  function photo(src, label) { return `<div class="photo"><div class="photo-design" aria-hidden="true"><div class="photo-ring"></div><span class="photo-kanji">押忍</span></div><div class="photo-label">${escape(label)}<small>МЕСТО ДЛЯ ФОТОГРАФИИ КЛУБА</small></div>${src ? `<img data-src="${escape(safeURL(src))}" alt="${escape(label)}" loading="lazy">` : ''}</div>`; }
   if (window.USPEH_TRAINERS.length) {
     const grid = document.createElement('div'); grid.className = 'coaches-grid';
-    grid.innerHTML = window.USPEH_TRAINERS.map(c => `<article class="coach">${photo(c.image, `Фото тренера: ${c.name}`)}<h3>${escape(c.name)}</h3><p class="coach-rank">${escape(c.role || 'Звание уточняется')}</p><p>${escape(c.description || 'Информация о тренере будет добавлена клубом.')}</p></article>`).join('');
+    grid.innerHTML = window.USPEH_TRAINERS.map(c => `<article class="coach">${photo(c.image, `Фото тренера: ${c.name}`)}<h3>${escape(c.name)}</h3><p class="coach-rank">${escape(c.role || 'Звание уточняется')}</p><p>${escape(c.description || 'Информация о тренере будет добавлена клубом.')}</p>${c.phone ? `<a class="coach-phone" href="tel:+7${c.phone.replace(/\D/g,'').slice(-10)}">${escape(c.phone)} ↗</a>` : ''}<a class="text-link dark-link" href="#venues">Места занятий ↗</a></article>`).join('');
     $('.coach-pending').replaceWith(grid); initPhotos(grid);
   }
 
@@ -179,7 +179,7 @@
         gsap.from(entry.target, { autoAlpha:0, y:entry.target.matches('.warrior-card') ? 0 : 22, duration:.55, clearProps:'opacity,visibility,transform' });
         if (entry.target.matches('.warrior-card')) gsap.from($$('.warrior-number,.warrior-kicker,h3,.warrior-photo', entry.target), { opacity:0, y:10, duration:.45, stagger:.06, clearProps:'opacity,transform' });
       }), { threshold:.08 });
-      registerRevealsImpl = () => $$('main h2,.principles article,.group,.coach,.coach-pending,.schedule-card,.gallery-item,.vk-card,.warrior-card,.karate-step,.signup-copy,.signup-form,.contacts-details').forEach(el => { if (!seen.has(el)) { seen.add(el); observer.observe(el); } });
+      registerRevealsImpl = () => $$('main h2,.principles article,.group,.coach,.coach-pending,.venue-card,.venue-place-heading,.leadership-card,.cover-photo,.schedule-card,.gallery-item,.vk-card,.warrior-card,.karate-step,.signup-copy,.signup-form,.contacts-details').forEach(el => { if (!seen.has(el)) { seen.add(el); observer.observe(el); } });
       registerReveals();
       // Complete the push within the first short scroll, while the hero is
       // still visible, rather than stretching nine frames over its full height.
